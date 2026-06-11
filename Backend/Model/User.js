@@ -1,22 +1,21 @@
-let mongoose = require("mongoose");
-let schema = mongoose.schema;
-let UserData =schema(
-    {
-        UserName:{
-            type: String,
-            required: true
-        },
-        Email:{
-            type:String,
-            required: true,
-            unique : true
-        },
-        CreatedDate:{
-            type: Date,
-            required:true
-        }
+const mongoose = require("mongoose");
 
+const UserData = new mongoose.Schema({
+    UserName: {
+        type: String,
+        required: true
+    },
+    Email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    CreatedDate: {
+        type: Date,
+        default: Date.now
     }
-);
-let userModel = mongoose.Model("Users",UserData);
-module.exports= userModel;
+});
+
+const userModel = mongoose.model("Users", UserData);
+
+module.exports = userModel;

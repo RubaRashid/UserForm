@@ -1,7 +1,19 @@
-let express = require("express");
-let mongoose = require("mongoose");
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
 
-let app = express();
-let connection = mongoose.connect(process.env.URL).then( 
-    
-)
+const connectDB = require("./config/db");
+const userRoutes = require("./Routes/AuthApiRoutes");
+
+const app = express();
+
+app.use(express.json());
+app.use(cors());
+
+connectDB();
+
+app.use("/api", userRoutes);
+
+app.listen(5000, () => {
+    console.log("Server Running On Port 5000");
+});
